@@ -27,8 +27,13 @@
     </script>
     <!-- End Google Analytics -->
 
-    <link rel="stylesheet" href="css/style.css?v=print2">
-    <script defer src="js/script.js?v=print2"></script>
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Spline+Sans+Mono:wght@400&display=swap">
+
+    <link rel="stylesheet" href="css/style.css?v=photo2">
+    <script defer src="js/script.js?v=plain1"></script>
   </head>
   <body id="home">
     <a class="skip" href="#pub">Skip to research</a>
@@ -36,9 +41,8 @@
       <header>
         <div class="bio">
           <h1>Anthony Chen</h1>
-          <p>I’m a visiting scholar at Stanford University, working with <a href="https://graphics.stanford.edu/~maneesh/">Maneesh Agrawala</a>. My research focuses on controllable image and video generation. Lately I’ve been exploring how to change the camera angle or dub a scene without filming it again.</p>
-          <p>I earned my B.S. and M.S. in computer science at Peking University, where I was advised by <a href="https://cs.pku.edu.cn/info/1233/2060.htm">Shanghang Zhang</a>. I also visited <a href="https://danielcohenor.com/">Daniel Cohen-Or</a>’s group at Tel Aviv University and worked remotely with <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/keutzer.html">Kurt Keutzer</a> at UC Berkeley.</p>
-          <p>During my internships I worked on <a href="https://justdubit.github.io/">video dubbing</a> at Lightricks, <a href="https://arxiv.org/abs/2505.22421">driving world models</a> at Li Auto, <a href="https://instantid.github.io/">InstantID</a> and <a href="https://instantstyle.github.io/">InstantStyle</a> at Xiaohongshu, and <a href="https://arxiv.org/abs/2303.08129">PiMAE</a> at OPPO.</p>
+          <p>My research focuses on controllable image and video generation.</p>
+          <p>I studied computer science at Peking University in <span class="place">Beijing</span> from 2019 to 2026, earning my B.S. and M.S. with <a href="https://cs.pku.edu.cn/info/1233/2060.htm">Shanghang Zhang</a>. In 2025 I went to <span class="place">Tel Aviv</span> to visit <a href="https://danielcohenor.com/">Daniel Cohen-Or</a>’s group at Tel Aviv University, then spent part of 2026 in <span class="place">London</span> as a research intern at Lightricks. Since November 2026 I’ve been in the <span class="place">Bay Area</span>, working with <a href="https://graphics.stanford.edu/~maneesh/">Maneesh Agrawala</a> as a visiting scholar at Stanford University.</p>
           <nav aria-label="Contact and profiles">
             <a href="mailto:atchen@stanford.edu">Email</a>
             <a href="documents/ANTON_CV_en.pdf">CV</a>
@@ -49,99 +53,81 @@
           </nav>
         </div>
         <div class="portrait">
-          <img src="images/profile_web.jpg" alt="Anthony Chen" width="640" height="738">
+          <img src="images/profile_london.jpg" alt="Anthony Chen" width="800" height="922">
         </div>
       </header>
       <section id="pub" aria-labelledby="research">
         <h2 id="research">Research</h2>
         <article>
-          <div class="figure"><a href="https://recinematography.github.io/" aria-label="View One Take, Many Cameras"><span class="still recinematography"><img src="images/posters/recinematography.jpg" alt="" loading="lazy" data-motion="images/recinematography.gif"></span></a></div>
+          <div class="figure"><a href="https://recinematography.github.io/" aria-label="View One Take, Many Cameras">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/posters/recinematography.jpg?v=2"><img src="images/recinematography.gif?v=plain1" alt="" width="480" height="320" loading="lazy"></picture>
+            <span class="label" style="left:0.00%;bottom:65.94%">One take</span><span class="label" style="left:55.00%;bottom:87.19%">Many cameras</span>
+          </a></div>
           <div>
-            <h3><a href="https://arxiv.org/abs/2611.33147">One Take, Many Cameras: Audio-Grounded Shot Synthesis for Dialogue Re-Cinematography</a></h3>
+            <h3><a href="https://arxiv.org/abs/2611.33147">One Take, Many Cameras: Audio-Grounded Shot Synthesis for Dialogue <span class="nowrap">Re-Cinematography</span></a></h3>
             <div class="authors"> <strong>Anthony Chen</strong>, Naomi Ken Korem, Matan Ben-Yosef, Tavi Halperin, Urska Jelercic, Ofir Bibi, <a href="https://danielcohenor.com/" target="_blank" rel="noopener noreferrer">Daniel Cohen-Or</a>, <a href="https://orpatashnik.github.io/" target="_blank" rel="noopener noreferrer">Or Patashnik</a>, <a href="https://graphics.stanford.edu/~maneesh/" target="_blank" rel="noopener noreferrer">Maneesh Agrawala</a> </div>
             <div class="venue">arXiv 2026</div>
             <div class="links"><a href="https://arxiv.org/abs/2611.33147">Paper</a> <a href="https://recinematography.github.io/">Project</a> <a href="https://github.com/recinematography/one-take-many-cameras">Code</a></div>
-            <p>We use the sound of a conversation to generate new camera angles from a single take.</p>
           </div>
         </article>
         <article>
-          <div class="figure"><a href="https://justdubit.github.io/" aria-label="View JUST-DUB-IT"><span class="still justdubit"><img src="images/posters/justdubit.jpg" alt="" loading="lazy" data-motion="images/justdubit.gif"></span></a></div>
+          <div class="figure"><a href="https://justdubit.github.io/" aria-label="View JUST-DUB-IT">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/posters/justdubit.jpg?v=2"><img src="images/justdubit.gif?v=plain1" alt="" width="480" height="320" loading="lazy"></picture>
+            <span class="label" style="left:0.00%;bottom:86.25%">Original, English</span><span class="label" style="left:55.83%;bottom:86.25%">Dubbed, French</span>
+          </a></div>
           <div>
             <h3><a href="https://arxiv.org/abs/2601.22143">JUST-DUB-IT: Video Dubbing via Joint Audio-Visual Diffusion</a></h3>
             <div class="authors"> <strong>Anthony Chen</strong>, Naomi Ken Korem, Tavi Halperin, Matan Ben Yosef, Urska Jelercic, Ofir Bibi, <a href="https://orpatashnik.github.io/" target="_blank" rel="noopener noreferrer">Or Patashnik</a>, <a href="https://danielcohenor.com/" target="_blank" rel="noopener noreferrer">Daniel Cohen-Or</a> </div>
             <div class="venue">SIGGRAPH 2026</div>
             <div class="links"><a href="https://arxiv.org/abs/2601.22143">Paper</a> <a href="https://justdubit.github.io/">Project</a> <a href="https://github.com/justdubit/just-dub-it">Code</a></div>
-            <p>We generate translated speech and matching lip movements together.</p>
           </div>
         </article>
         <article>
-          <div class="figure"><a href="https://scii-hkust.github.io/abstraction-in-style/" aria-label="View Abstraction in Style"><span class="pair"><span class="still sketch"><img src="images/posters/abstraction_in_style.jpg" alt="" loading="lazy"></span><span class="still abstraction_in_style"><img src="images/posters/abstraction_in_style.jpg" alt="" loading="lazy" data-motion="images/abstraction_in_style.gif"></span></span></a></div>
+          <div class="figure"><a href="https://scii-hkust.github.io/abstraction-in-style/" aria-label="View Abstraction in Style">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/posters/abstraction_in_style.jpg?v=2"><img src="images/abstraction_in_style.gif?v=plain1" alt="" width="480" height="320" loading="lazy"></picture>
+            <span class="label" style="left:0.00%;bottom:86.25%">Input</span><span class="label" style="left:36.04%;bottom:86.25%">Abstraction</span><span class="label" style="left:72.08%;bottom:86.25%">Output</span><span class="label" style="right:26.5%;bottom:13.75%">Reference style</span>
+          </a></div>
           <div>
-            <h3><a href="https://arxiv.org/abs/2603.29924">Abstraction in Style</a></h3>
-            <div class="authors"> <a href="https://deardeer.github.io/" target="_blank" rel="noopener noreferrer">Min Lu</a>, Yuanfeng He, <strong>Anthony Chen</strong>, Jianhuang He, <a href="https://danielcohenor.com/" target="_blank" rel="noopener noreferrer">Daniel Cohen-Or</a>, <a href="https://vcc.tech/~huihuang" target="_blank" rel="noopener noreferrer">Hui Huang</a> </div>
+            <h3><a href="https://arxiv.org/abs/2603.29924">Abstraction in Style: Beyond Texture and Color</a></h3>
+            <div class="authors"> <a href="https://deardeer.github.io/" target="_blank" rel="noopener noreferrer">Min Lu</a>, Yuanfeng He, <strong>Anthony Chen</strong>, Jianhuang He, Pu Wang, <a href="https://danielcohenor.com/" target="_blank" rel="noopener noreferrer">Daniel Cohen-Or</a>, <a href="https://vcc.tech/~huihuang" target="_blank" rel="noopener noreferrer">Hui Huang</a> </div>
             <div class="venue">SIGGRAPH 2026</div>
             <div class="links"><a href="https://arxiv.org/abs/2603.29924">Paper</a> <a href="https://scii-hkust.github.io/abstraction-in-style/">Project</a> <a href="https://github.com/SCII-HKUST/abstraction-in-style">Code</a></div>
-            <p>We capture how artists simplify shapes as well as how they use colour and texture.</p>
           </div>
         </article>
         <article>
-          <div class="figure"><a href="https://arxiv.org/abs/2505.22421" aria-label="View GeoDrive"><span class="still geodrive"><img src="images/posters/geodrive.jpg" alt="" loading="lazy" data-motion="images/geodrive.gif"></span></a></div>
+          <div class="figure"><a href="https://arxiv.org/abs/2505.22421" aria-label="View GeoDrive">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/posters/geodrive.jpg?v=2"><img src="images/geodrive.gif?v=plain1" alt="" width="480" height="320" loading="lazy"></picture>
+            <span class="label" style="left:0.00%;bottom:86.25%">Original path</span><span class="label" style="left:55.83%;bottom:86.25%">Shift 3 m left</span>
+          </a></div>
           <div>
             <h3><a href="https://arxiv.org/abs/2505.22421">GeoDrive: 3D Geometry-Informed Driving World Model with Precise Action Control</a></h3>
-            <div class="authors"> <strong>Anthony Chen</strong>*, <a href="https://wzzheng.net/" target="_blank" rel="noopener noreferrer">Wenzhao Zheng</a>*, <a href="https://novaglow646.github.io/" target="_blank" rel="noopener noreferrer">Yida Wang</a>*, Xuesong Zhang, Kai Zhan, Pengjin Jia, <a href="https://people.eecs.berkeley.edu/~keutzer/" target="_blank" rel="noopener noreferrer">Kurt Keutzer</a>, <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank" rel="noopener noreferrer">Shanghang Zhang</a> </div>
+            <div class="authors"> <strong>Anthony Chen</strong>*, <a href="https://wzzheng.net/" target="_blank" rel="noopener noreferrer">Wenzhao Zheng</a>*, Yida Wang*, Xueyang Zhang, Kun Zhan, Peng Jia, <a href="https://people.eecs.berkeley.edu/~keutzer/" target="_blank" rel="noopener noreferrer">Kurt Keutzer</a>, <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank" rel="noopener noreferrer">Shanghang Zhang</a> </div>
             <div class="venue">ICRA 2026</div>
             <div class="links"><a href="https://arxiv.org/abs/2505.22421">Paper</a> <a href="https://github.com/antonioo-c/GeoDrive">Code</a></div>
-            <p>We use 3D geometry to steer a driving video along a chosen path.</p>
           </div>
         </article>
         <article>
-          <div class="figure"><a href="https://wow-world-model.github.io/" aria-label="View WOW"><span class="still wow"><img src="images/posters/wow.jpg" alt="" loading="lazy" data-motion="images/wow.gif"></span></a></div>
+          <div class="figure"><a href="https://wow-world-model.github.io/" aria-label="View WOW">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/posters/wow.jpg?v=2"><img src="images/wow.gif?v=plain1" alt="" width="480" height="276" loading="lazy"></picture>
+            <span class="label" style="left:0.00%;bottom:84.06%">Generated by WOW</span>
+          </a></div>
           <div>
             <h3><a href="https://arxiv.org/abs/2509.22642">WOW: Towards a World Omniscient World Model through Embodied Interaction</a></h3>
             <div class="authors"> WOW Team </div>
             <div class="venue">arXiv 2025</div>
             <div class="links"><a href="https://arxiv.org/abs/2509.22642">Paper</a> <a href="https://github.com/wow-world-model/wow-world-model">Code</a></div>
-            <p>We explore how a video model can simulate a world as an agent moves through it.</p>
           </div>
         </article>
         <article>
-          <div class="figure"><a href="https://sites.google.com/view/icml-eva" aria-label="View EVA"><span class="still eva"><img src="images/posters/eva.jpg" alt="" loading="lazy" data-motion="images/eva.gif"></span></a></div>
+          <div class="figure"><a href="https://sites.google.com/view/icml-eva" aria-label="View EVA">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/posters/eva.jpg?v=2"><img src="images/eva.gif?v=plain1" alt="" width="480" height="320" loading="lazy"></picture>
+            <span class="label" style="left:0.00%;bottom:86.25%">Input frame</span><span class="label" style="left:55.83%;bottom:86.25%">Predicted</span><span class="label" style="left:0.00%;bottom:0.62%">“Turn on the tap”</span>
+          </a></div>
           <div>
             <h3><a href="https://arxiv.org/abs/2410.15461">EVA: An Embodied World Model for Future Video Anticipation</a></h3>
-            <div class="authors"> Xiaowei Chi, Hengyuan Zhang, CK Fan, Xingyu Qi, <a href="https://zrrskywalker.github.io/" target="_blank" rel="noopener noreferrer">Renrui Zhang</a>, <strong>Anthony Chen</strong>, Chi-Min Chan, Wei Xue, Qifeng Liu, Shanghang Zhang </div>
+            <div class="authors"> Xiaowei Chi, Chun-Kai Fan, Hengyuan Zhang, Xingqun Qi, Rongyu Zhang, <strong>Anthony Chen</strong>, Chi-Min Chan, Wei Xue, Qifeng Liu, <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank" rel="noopener noreferrer">Shanghang Zhang</a>, Yike Guo </div>
             <div class="venue">ICML 2025</div>
             <div class="links"><a href="https://arxiv.org/abs/2410.15461">Paper</a></div>
-            <p>We predict what an agent will see next as it interacts with its surroundings.</p>
-          </div>
-        </article>
-        <article>
-          <div class="figure"><a href="https://github.com/instantX-research/Regional-Prompting-FLUX" aria-label="View Training-free Regional Prompting for Diffusion Transformers"><span class="still regional_prompting"><img src="images/posters/regional_prompting.jpg" alt="" loading="lazy" data-motion="images/regional_prompting.gif"></span></a></div>
-          <div>
-            <h3><a href="https://arxiv.org/abs/2411.02395">Training-free Regional Prompting for Diffusion Transformers</a></h3>
-            <div class="authors"> <strong>Anthony Chen</strong>, Jianjin Xu, <a href="https://wzzheng.net/" target="_blank" rel="noopener noreferrer">Wenzhao Zheng</a>, Gaole Dai, <a href="https://novaglow646.github.io/" target="_blank" rel="noopener noreferrer">Yida Wang</a>, <a href="https://zrrskywalker.github.io/" target="_blank" rel="noopener noreferrer">Renrui Zhang</a>, <a href="https://haofanwang.github.io/" target="_blank" rel="noopener noreferrer">Haofan Wang</a>, <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank" rel="noopener noreferrer">Shanghang Zhang</a> </div>
-            <div class="venue">arXiv 2024</div>
-            <div class="links"><a href="https://arxiv.org/abs/2411.02395">Paper</a> <a href="https://github.com/instantX-research/Regional-Prompting-FLUX">Code</a></div>
-            <p>We give different parts of an image their own text prompts without retraining the model.</p>
-          </div>
-        </article>
-        <article>
-          <div class="figure"><a href="https://instantstyle.github.io/" aria-label="View InstantStyle"><span class="still instantstyle"><img src="images/posters/instantstyle.jpg" alt="" loading="lazy" data-motion="images/instantstyle.gif"></span></a></div>
-          <div>
-            <h3><a href="https://arxiv.org/abs/2404.02733">InstantStyle: Free Lunch towards Style-Preserving in Text-to-Image Generation</a></h3>
-            <div class="authors"> <a href="https://haofanwang.github.io/" target="_blank" rel="noopener noreferrer">Haofan Wang</a>, Matteo Spinelli, <a href="https://novaglow646.github.io/" target="_blank" rel="noopener noreferrer">Qixun Wang</a>, Xu Bai, Zekui Qin, <strong>Anthony Chen</strong> </div>
-            <div class="venue">arXiv 2024</div>
-            <div class="links"><a href="https://arxiv.org/abs/2404.02733">Paper</a> <a href="https://github.com/InstantStyle/InstantStyle">Code</a> <a href="https://instantstyle.github.io/">Project</a></div>
-            <p>We separate the style of a reference image from what it depicts.</p>
-          </div>
-        </article>
-        <article>
-          <div class="figure"><a href="https://instantid.github.io" aria-label="View InstantID"><span class="still instantid"><img src="images/posters/instantid.jpg" alt="" loading="lazy" data-motion="images/instantid.gif"></span></a></div>
-          <div>
-            <h3><a href="https://arxiv.org/abs/2401.07519">InstantID: Zero-shot Identity-Preserving Generation in Seconds</a></h3>
-            <div class="authors"> <a href="https://novaglow646.github.io/" target="_blank" rel="noopener noreferrer">Qixun Wang</a>, Xu Bai, <a href="https://haofanwang.github.io/" target="_blank" rel="noopener noreferrer">Haofan Wang</a>, Zekui Qin, <strong>Anthony Chen</strong> </div>
-            <div class="venue">arXiv 2024</div>
-            <div class="links"><a href="https://arxiv.org/abs/2401.07519">Paper</a> <a href="https://github.com/InstantID/InstantID">Code</a> <a href="https://instantid.github.io">Project</a></div>
-            <p>We generate new portraits of a person from one photo without training a model for that person.</p>
           </div>
         </article>
         <article>
@@ -151,7 +137,6 @@
             <div class="authors"> <strong>Anthony Chen</strong>*, <a href="https://sites.google.com/view/huanrui-yang" target="_blank" rel="noopener noreferrer">Huanrui Yang</a>*, Yulu Gan*, Denis A Gudovskiy, <a href="https://dong-zhen.com/" target="_blank" rel="noopener noreferrer">Zhen Dong</a>, <a href="https://haofanwang.github.io/" target="_blank" rel="noopener noreferrer">Haofan Wang</a>, Tomoyuki Okuno, Yohei Nakata, <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank" rel="noopener noreferrer">Shanghang Zhang</a>, <a href="https://people.eecs.berkeley.edu/~keutzer/" target="_blank" rel="noopener noreferrer">Kurt Keutzer</a> </div>
             <div class="venue">ICML 2024</div>
             <div class="links"><a href="https://arxiv.org/abs/2312.09148">Paper</a> <a href="projects/split-ensemble.html">Project</a></div>
-            <p>We split a classification problem into smaller tasks to help detect unfamiliar inputs.</p>
           </div>
         </article>
         <article>
@@ -160,8 +145,46 @@
             <h3><a href="https://arxiv.org/abs/2303.08129">PiMAE: Point Cloud and Image Interactive Masked Autoencoders for 3D Object Detection</a></h3>
             <div class="authors"> <strong>Anthony Chen</strong>*, Kevin Zhang*, <a href="https://zrrskywalker.github.io/" target="_blank" rel="noopener noreferrer">Renrui Zhang</a>, Zihan Wang, Yuheng Lu, Yandong Guo, and <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank" rel="noopener noreferrer">Shanghang Zhang</a> </div>
             <div class="venue">CVPR 2023</div>
-            <div class="links"><a href="https://arxiv.org/abs/2303.08129">Paper</a> <a href="https://github.com/BLVLab/PiMAE">Code</a> <a href="projects/pimae.html">Project</a></div>
-            <p>We train a model to fill in missing parts of an image and its corresponding 3D point cloud.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2303.08129">Paper</a> <a href="projects/pimae.html">Project</a> <a href="https://github.com/BLVLab/PiMAE">Code</a></div>
+          </div>
+        </article>
+      </section>
+      <section id="open-source" aria-labelledby="open-source-heading">
+        <h2 id="open-source-heading">Open-source projects</h2>
+        <article>
+          <div class="figure"><a href="https://github.com/instantX-research/Regional-Prompting-FLUX" aria-label="View Training-free Regional Prompting for Diffusion Transformers">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/posters/regional_prompting.jpg?v=2"><img src="images/regional_prompting.gif?v=plain2" alt="" width="480" height="320" loading="lazy"></picture>
+            <span class="label" style="left:0.00%;bottom:73.75%">Regions</span><span class="label" style="left:38.33%;bottom:86.25%">Generated</span>
+          </a></div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2411.02395">Training-free Regional Prompting for Diffusion Transformers</a></h3>
+            <div class="authors"> <strong>Anthony Chen</strong>, Jianjin Xu, <a href="https://wzzheng.net/" target="_blank" rel="noopener noreferrer">Wenzhao Zheng</a>, Gaole Dai, Yida Wang, <a href="https://zrrskywalker.github.io/" target="_blank" rel="noopener noreferrer">Renrui Zhang</a>, <a href="https://haofanwang.github.io/" target="_blank" rel="noopener noreferrer">Haofan Wang</a>, <a href="https://cs.pku.edu.cn/info/1233/2060.htm" target="_blank" rel="noopener noreferrer">Shanghang Zhang</a> </div>
+            <div class="venue">arXiv 2024</div>
+            <div class="links"><a href="https://arxiv.org/abs/2411.02395">Paper</a> <a href="https://github.com/instantX-research/Regional-Prompting-FLUX">Code</a> <a class="stars" href="https://github.com/instantX-research/Regional-Prompting-FLUX/stargazers" data-repo="instantX-research/Regional-Prompting-FLUX"><span aria-hidden="true">★</span> <span class="count">699</span><span class="sr-only"> GitHub stars</span></a></div>
+          </div>
+        </article>
+        <article>
+          <div class="figure"><a href="https://instantstyle.github.io/" aria-label="View InstantStyle">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/posters/instantstyle.jpg?v=2"><img src="images/instantstyle.gif?v=plain1" alt="" width="480" height="320" loading="lazy"></picture>
+            <span class="label" style="left:0.00%;bottom:73.75%">Style</span><span class="label" style="left:38.33%;bottom:86.25%">Generated</span>
+          </a></div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2404.02733">InstantStyle: Free Lunch towards <span class="nowrap">Style-Preserving</span> in Text-to-Image Generation</a></h3>
+            <div class="authors"> <a href="https://haofanwang.github.io/" target="_blank" rel="noopener noreferrer">Haofan Wang</a>, Matteo Spinelli, <a href="https://novaglow646.github.io/" target="_blank" rel="noopener noreferrer">Qixun Wang</a>, Xu Bai, Zekui Qin, <strong>Anthony Chen</strong> </div>
+            <div class="venue">arXiv 2024</div>
+            <div class="links"><a href="https://arxiv.org/abs/2404.02733">Paper</a> <a href="https://instantstyle.github.io/">Project</a> <a href="https://github.com/instantX-research/InstantStyle">Code</a> <a class="stars" href="https://github.com/instantX-research/InstantStyle/stargazers" data-repo="instantX-research/InstantStyle"><span aria-hidden="true">★</span> <span class="count">2,026</span><span class="sr-only"> GitHub stars</span></a></div>
+          </div>
+        </article>
+        <article>
+          <div class="figure"><a href="https://instantid.github.io" aria-label="View InstantID">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/posters/instantid.jpg?v=2"><img src="images/instantid.gif?v=plain1" alt="" width="480" height="320" loading="lazy"></picture>
+            <span class="label" style="left:0.00%;bottom:73.75%">Reference</span><span class="label" style="left:38.33%;bottom:86.25%">Generated</span>
+          </a></div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2401.07519">InstantID: Zero-shot Identity-Preserving Generation in Seconds</a></h3>
+            <div class="authors"> <a href="https://novaglow646.github.io/" target="_blank" rel="noopener noreferrer">Qixun Wang</a>, Xu Bai, <a href="https://haofanwang.github.io/" target="_blank" rel="noopener noreferrer">Haofan Wang</a>, Zekui Qin, <strong>Anthony Chen</strong>, Huaxia Li, Xu Tang, Yao Hu </div>
+            <div class="venue">arXiv 2024</div>
+            <div class="links"><a href="https://arxiv.org/abs/2401.07519">Paper</a> <a href="https://instantid.github.io">Project</a> <a href="https://github.com/instantX-research/InstantID">Code</a> <a class="stars" href="https://github.com/instantX-research/InstantID/stargazers" data-repo="instantX-research/InstantID"><span aria-hidden="true">★</span> <span class="count">11,987</span><span class="sr-only"> GitHub stars</span></a></div>
           </div>
         </article>
       </section>

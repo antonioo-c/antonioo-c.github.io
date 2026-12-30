@@ -1,16 +1,25 @@
-:root { --red:#923b32; color:#1b1b1b; background:#fff; font: 100%/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+:root { --red:#923b32; --rule:#e6e3e0; color:#111; background:#fff;
+  --serif:Newsreader, "Iowan Old Style", Georgia, serif;
+  --mono:"Spline Sans Mono", ui-monospace, Menlo, monospace;
+  font:100%/1.5 var(--serif); font-optical-sizing:auto; }
 * { box-sizing:border-box; }
 body, h1, h2, h3, p { margin:0; }
-main { width:min(90%,54rem); margin:clamp(2rem,6vh,4rem) auto 3rem; font-size:.94rem; }
+main { width:min(90%,60rem); margin:clamp(2rem,6vh,4rem) auto 3rem; font-size:1.125rem; }
 a { color:var(--red); text-decoration:none; }
-a:hover, a:focus-visible { color:#65251f; text-decoration:underline; text-underline-offset:3px; }
-header { display:grid; grid-template-columns:1fr 25%; align-items:center; gap:6%; }
-h1,h2 { font-weight:400; line-height:1.2; }
-h1 { text-align:center; font-size:2rem; margin-bottom:1rem; }
+.bio p a, nav a, .links a, footer a { text-decoration:underline; text-decoration-color:rgb(146 59 50 / .4); text-decoration-thickness:1px; text-underline-offset:3px; }
+/* Small monospace capitals mark everything that is a label rather than prose. */
+nav, .venue, .links, footer { font:400 .75rem/1.5 var(--mono); letter-spacing:.04em; text-transform:uppercase; }
+a:hover, a:focus-visible { color:#65251f; text-decoration:underline; text-decoration-color:currentColor; text-decoration-thickness:1px; text-underline-offset:3px; }
+header { display:grid; grid-template-columns:1fr 21%; align-items:center; gap:6%; }
+h1,h2,h3 { font-weight:400; }
+h1,h2 { line-height:1.1; letter-spacing:-.01em; }
+h1 { text-align:center; font-size:2.25rem; margin-bottom:1.1rem; }
+p, .authors { text-wrap:pretty; }
 p+p { margin-top:.8em; }
 nav,.links,footer { display:flex; align-items:baseline; flex-wrap:wrap; }
-nav { margin-top:1rem; justify-content:center; }
-nav a+a::before,.links a+a::before { content:"/"; margin-inline:.58em; display:inline-block; color:#888; }
+nav { margin-top:1.3rem; justify-content:center; }
+nav,.links { gap:.4em 1.4em; }
+.place { text-decoration:underline; text-decoration-color:rgb(17 17 17 / .45); text-decoration-thickness:1px; text-underline-offset:3px; white-space:nowrap; }
 img { display:block; width:100%; height:auto; }
 .portrait { position:relative; margin:0 9px; }
 .portrait::after {
@@ -25,43 +34,35 @@ img { display:block; width:100%; height:auto; }
   .portrait::after { transition:inset .24s ease-out; }
   .portrait:hover::after { inset:7px; --mark:linear-gradient(white,white); }
 }
-h2 { margin:2.5rem 0 1.5rem; font-size:1.45rem; }
-article { display:grid; grid-template-columns:22% 1fr; gap:4%; align-items:center; font-size:.89rem; }
-article+article { margin-top:2.05rem; }
-h3 { font-size:.95rem; line-height:1.35; margin-bottom:.15rem; }
-.authors { color:#363535; }
+h2 { margin:3.25rem 0 2rem; padding-top:1.1rem; border-top:1px solid var(--rule); font-size:2rem; }
+article { display:grid; grid-template-columns:15rem 1fr; gap:2rem; align-items:center; font-size:1.0625rem; line-height:1.4; }
+article+article { margin-top:2.4rem; }
+h3 { font-size:1.1rem; line-height:1.3; text-wrap:pretty; margin-bottom:.3rem; }
+.authors { color:#4a4745; margin-bottom:.35rem; }
+.authors strong { font-weight:600; color:#111; }
 .authors a, .authors a:hover, .authors a:focus-visible { color:inherit; }
 .authors a:focus-visible { outline:1px solid currentColor; outline-offset:2px; }
-.venue { font-style:italic; display:inline; }
-.links { display:inline-flex; margin-left:.65rem; }
-article p { margin-top:.48rem; }
-footer { justify-content:space-between; margin-top:3rem; font-size:.86rem; }
+.nowrap { white-space:nowrap; }
+.venue { display:inline; color:#6b6764; }
+.links { display:inline-flex; margin-left:1.4em; }
+.links .stars { color:#6b6764; text-decoration:none; white-space:nowrap; }
+.links .stars [aria-hidden] { font-size:1.35em; line-height:0; vertical-align:-.06em; }
+.links .stars:hover, .links .stars:focus-visible { color:#65251f; text-decoration:underline; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+footer { justify-content:space-between; margin-top:3.5rem; padding-top:1.1rem; border-top:1px solid var(--rule); gap:.4em 1.4em; }
 @media (max-width:45rem) {
   main { width:89%; }
   header { display:flex; flex-direction:column-reverse; gap:1.6rem; }
   .portrait { width:7.5rem; }
-  nav { row-gap:.45em; }
+  nav { row-gap:.8em; }
+  h1 { font-size:2.1rem; }
   article { display:block; }
-  .figure { width:min(100%,18rem); margin-bottom:.85rem; }
-  .links { display:flex; margin-left:0; }
+  .figure { width:min(100%,20rem); margin-bottom:.85rem; }
+  .links { display:flex; margin:.35rem 0 0; }
 }
 @media print { article { break-inside:avoid; } footer { display:none; } }
 .skip { position:absolute; top:-5rem; left:5%; } .skip:focus { top:.4rem; }
 
-/* Frame the original results without burning labels into small previews. */
-.figure a { display:block; }
-.still { display:block; position:relative; overflow:hidden; aspect-ratio:8/5; }
-.still img { position:absolute; width:var(--width); left:var(--left); top:var(--top); }
-.pair { display:grid; grid-template-columns:1fr 1fr; gap:3%; }
-.pair .still { aspect-ratio:130/140; }
-.recinematography { aspect-ratio:223/125; }
-.recinematography { --width:215.247%; --left:-113.901%; --top:-141.600%; }
-.justdubit { --width:221.198%; --left:-120.737%; --top:-33.088%; }
-.geodrive { --width:221.198%; --left:-120.737%; --top:-116.176%; }
-.wow { --width:206.009%; --left:-105.579%; --top:-2.055%; }
-.eva { --width:221.198%; --left:-120.737%; --top:-80.882%; }
-.regional_prompting { --width:160.535%; --left:-60.201%; --top:-25.668%; }
-.instantstyle { --width:160.535%; --left:-60.201%; --top:-24.064%; }
-.instantid { --width:160.535%; --left:-60.201%; --top:-25.134%; }
-.abstraction_in_style { --width:369.231%; --left:-260.769%; --top:-31.429%; }
-.sketch { --width:369.231%; --left:-133.846%; --top:-31.429%; }
+/* Labels are page text, placed over the white margins left in each animation. */
+.figure a { display:block; position:relative; }
+.label { position:absolute; padding-bottom:.25em; font-size:.8125rem; line-height:1; color:#6b6764; white-space:nowrap; }
