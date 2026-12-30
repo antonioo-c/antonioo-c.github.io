@@ -34,11 +34,11 @@ img { display:block; width:100%; height:auto; }
   .portrait::after { transition:inset .24s ease-out; }
   .portrait:hover::after { inset:7px; --mark:linear-gradient(white,white); }
 }
-h2 { margin:3.25rem 0 2rem; padding-top:1.1rem; border-top:1px solid var(--rule); font-size:2rem; }
-article { display:grid; grid-template-columns:15rem 1fr; gap:2rem; align-items:center; font-size:1.0625rem; line-height:1.4; }
-article+article { margin-top:2.4rem; }
-h3 { font-size:1.1rem; line-height:1.3; text-wrap:pretty; margin-bottom:.3rem; }
-.authors { color:#4a4745; margin-bottom:.35rem; }
+h2 { margin:2.25rem 0 1.1rem; padding-top:.9rem; border-top:1px solid var(--rule); font-size:1.75rem; }
+article { display:grid; grid-template-columns:12.5rem 1fr; gap:1.75rem; align-items:center; font-size:1rem; line-height:1.35; }
+article+article { margin-top:1.15rem; }
+h3 { font-size:1.1rem; line-height:1.3; text-wrap:pretty; margin-bottom:.15rem; }
+.authors { color:#4a4745; margin-bottom:.2rem; }
 .authors strong { font-weight:600; color:#111; }
 .authors a, .authors a:hover, .authors a:focus-visible { color:inherit; }
 .authors a:focus-visible { outline:1px solid currentColor; outline-offset:2px; }
@@ -49,7 +49,7 @@ h3 { font-size:1.1rem; line-height:1.3; text-wrap:pretty; margin-bottom:.3rem; }
 .links .stars [aria-hidden] { font-size:1.35em; line-height:0; vertical-align:-.06em; }
 .links .stars:hover, .links .stars:focus-visible { color:#65251f; text-decoration:underline; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-footer { justify-content:space-between; margin-top:3.5rem; padding-top:1.1rem; border-top:1px solid var(--rule); gap:.4em 1.4em; }
+footer { justify-content:space-between; margin-top:2.25rem; padding-top:1.1rem; border-top:1px solid var(--rule); gap:.4em 1.4em; }
 @media (max-width:45rem) {
   main { width:89%; }
   header { display:flex; flex-direction:column-reverse; gap:1.6rem; }
@@ -57,6 +57,7 @@ footer { justify-content:space-between; margin-top:3.5rem; padding-top:1.1rem; b
   nav { row-gap:.8em; }
   h1 { font-size:2.1rem; }
   article { display:block; }
+  article+article { margin-top:2rem; }
   .figure { width:min(100%,20rem); margin-bottom:.85rem; }
   .links { display:flex; margin:.35rem 0 0; }
 }
@@ -65,4 +66,4 @@ footer { justify-content:space-between; margin-top:3.5rem; padding-top:1.1rem; b
 
 /* Labels are page text, placed over the white margins left in each animation. */
 .figure a { display:block; position:relative; }
-.label { position:absolute; padding-bottom:.25em; font-size:.8125rem; line-height:1; color:#6b6764; white-space:nowrap; }
+.label { position:absolute; padding-bottom:.25em; font-size:.75rem; line-height:1; color:#6b6764; white-space:nowrap; }
