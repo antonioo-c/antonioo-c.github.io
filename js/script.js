@@ -1,16 +1,4 @@
 const publications = document.querySelector('#pub');
-const controls = publications.querySelector('.views');
-const buttons = controls.querySelectorAll('button');
-controls.hidden = false;
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    publications.classList.toggle('text', button.dataset.view === 'text');
-    for (const option of buttons) {
-      option.setAttribute('aria-pressed', String(option === button));
-    }
-  });
-}
-
 // Keep the page still until a reader points at a figure or tabs to it.
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 for (const image of publications.querySelectorAll('[data-motion]')) {
