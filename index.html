@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="Anthony Chen, visiting scholar at Stanford University.">
     <meta name="author" content="Anthony Chen">
-    <meta name="theme-color" content="#faf8f2">
+    <meta name="theme-color" content="#ffffff">
     <meta name="keywords" content="Anthony Chen,Computer Vision,Machine Learning,Robotics">
 
     <!-- favicon -->
@@ -27,36 +27,60 @@
     </script>
     <!-- End Google Analytics -->
 
-    <link rel="stylesheet" href="css/style.css?v=swiss1">
-    <script defer src="js/script.js?v=swiss1"></script>
+    <link rel="stylesheet" href="css/style.css?v=film1">
+    <script defer src="js/script.js?v=film1"></script>
   </head>
   <body id="home">
-    <a class="skip" href="#pub">Skip to publications</a>
-    <div class="page">
-      <aside id="bio" aria-labelledby="name">
-        <header>
-          <h1 id="name">Anthony Chen</h1>
-        </header>
-        <div class="profile">
-          <img src="images/profile_web.jpg" alt="Anthony Chen" width="640" height="738">
-          <div>
-            <a href="mailto:atchen@stanford.edu">atchen@stanford.edu</a>
-            <a class="cv" href="documents/ANTON_CV_en.pdf">Curriculum vitae <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="bio">
-          <p>I’m a visiting scholar in computer science at Stanford University, working with <a href="https://graphics.stanford.edu/~maneesh/">Maneesh Agrawala</a>. I study how people can control image and video generation, from the style of a picture to the camera angle in a conversation.</p>
-          <p>I earned my B.S. and M.S. in computer science at Peking University, where <a href="https://cs.pku.edu.cn/info/1233/2060.htm">Shanghang Zhang</a> advised me. I also visited <a href="https://danielcohenor.com/">Daniel Cohen-Or</a>’s group at Tel Aviv University and collaborated remotely with <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/keutzer.html">Kurt Keutzer</a> at UC Berkeley.</p>
-          <p>At Lightricks I worked on <a href="https://justdubit.github.io/">video dubbing</a>, and at Li Auto I built <a href="https://arxiv.org/abs/2505.22421">driving world models</a>. Earlier internships took me to Xiaohongshu, where I worked on <a href="https://instantid.github.io/">InstantID</a> and <a href="https://instantstyle.github.io/">InstantStyle</a>, and to OPPO, where I led <a href="https://arxiv.org/abs/2303.08129">PiMAE</a>.</p>
-        </div>
-        <nav aria-label="Profiles">
-          <a href="https://scholar.google.com/citations?user=DT589gQAAAAJ&amp;hl=en">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/anthony-chen-08873b254/">LinkedIn</a>
-          <a href="https://github.com/antonioo-c">GitHub</a>
-          <a href="https://twitter.com/antonch44379293">X</a>
-        </nav>
-      </aside>
-      <main id="pub">
+    <header>
+      <h1><a href="#home">Anthony Chen</a></h1>
+      <nav><a href="#pub">Research</a><a href="#info">Info</a><a href="documents/ANTON_CV_en.pdf">CV</a></nav>
+    </header>
+    <main>
+      <div class="intro">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M6 22l6-13 6 13M8 18h8M25 12a6.4 6.4 0 1 0 0 8"/></svg>
+        <p>I’m Anthony Chen, a visiting scholar at Stanford working with <a href="https://graphics.stanford.edu/~maneesh/">Maneesh Agrawala</a>. I build tools for filmmakers to change a camera angle or dub a scene without shooting it again.</p>
+        <div class="links"><a href="mailto:atchen@stanford.edu">Email</a><a href="https://scholar.google.com/citations?user=DT589gQAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/antonioo-c">GitHub</a></div>
+      </div>
+      <figure>
+        <a class="screen" href="https://recinematography.github.io/" aria-label="Open One Take, Many Cameras"><svg class="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" aria-hidden="true">
+<defs>
+  <linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#54504a"/><stop offset=".13" stop-color="#fff9e5"/><stop offset=".32" stop-color="#a6a294"/><stop offset=".62" stop-color="#45433e"/><stop offset=".84" stop-color="#c6bdab"/><stop offset="1" stop-color="#373631"/></linearGradient>
+  <linearGradient id="steel" x2=".88" y2=".7"><stop stop-color="#e3ddd1"/><stop offset=".2" stop-color="#87847a"/><stop offset=".47" stop-color="#f9f4e2"/><stop offset=".76" stop-color="#c2b9aa"/><stop offset="1" stop-color="#6b665f"/></linearGradient>
+  <linearGradient id="body" x2=".35" y2="1"><stop stop-color="#474744"/><stop offset=".5" stop-color="#202222"/><stop offset="1" stop-color="#101213"/></linearGradient>
+  <pattern id="knurl" width="4" height="3" patternUnits="userSpaceOnUse"><path stroke="#000" d="M0 0V3"/><path stroke="#ffffff" opacity=".2" d="M1 0V3"/></pattern>
+  <g id="spool">
+    <circle r="70" fill="#131416"/><circle r="68" fill="url(#steel)"/>
+    <circle r="64" fill="none" stroke="#544f46"/><circle r="61" fill="none" stroke="#ffffef"/>
+    <g class="spin"><g transform="rotate(0)"><circle cy="-40" r="16.8" fill="#fff8e3"/><circle cy="-41" r="16.5" fill="#141416"/><circle cx="20" cy="-35" r="1.4" fill="#534e43"/></g><g transform="rotate(60)"><circle cy="-40" r="16.8" fill="#fff8e3"/><circle cy="-41" r="16.5" fill="#141416"/><circle cx="20" cy="-35" r="1.4" fill="#534e43"/></g><g transform="rotate(120)"><circle cy="-40" r="16.8" fill="#fff8e3"/><circle cy="-41" r="16.5" fill="#141416"/><circle cx="20" cy="-35" r="1.4" fill="#534e43"/></g><g transform="rotate(180)"><circle cy="-40" r="16.8" fill="#fff8e3"/><circle cy="-41" r="16.5" fill="#141416"/><circle cx="20" cy="-35" r="1.4" fill="#534e43"/></g><g transform="rotate(240)"><circle cy="-40" r="16.8" fill="#fff8e3"/><circle cy="-41" r="16.5" fill="#141416"/><circle cx="20" cy="-35" r="1.4" fill="#534e43"/></g><g transform="rotate(300)"><circle cy="-40" r="16.8" fill="#fff8e3"/><circle cy="-41" r="16.5" fill="#141416"/><circle cx="20" cy="-35" r="1.4" fill="#534e43"/></g></g>
+    <circle r="17" fill="url(#body)"/><circle r="12" fill="url(#chrome)"/><circle r="6" fill="#111"/>
+  </g>
+</defs>
+<g transform="rotate(-7 240 180)">
+  <path fill="#121213" d="M119 88H316V199H119z"/>
+  <use href="#spool" x="145" y="93"/><use href="#spool" x="287" y="93"/>
+  <path fill="url(#chrome)" d="M46 178H118V205H46zM18 169H59V213H18z"/>
+  <rect x="15" y="163" width="30" height="55" rx="5" fill="url(#body)"/>
+  <path fill="#141413" stroke="#aaa" d="M86 153H335V312H86z"/>
+  <rect x="77" y="149" width="250" height="158" rx="13" fill="url(#steel)"/>
+  <rect x="81" y="153" width="242" height="150" rx="10" fill="url(#body)"/>
+  <rect x="95" y="166" width="211" height="123" rx="7" fill="none" stroke="#77756e"/>
+  <path fill="url(#chrome)" d="M323 182H350V277H323zM349 192H430V267H349zM410 190L457 162V296L410 268z"/>
+  <path fill="url(#body)" d="M350 184H384V275H350zM401 186H418V273H401zM419 187L457 165V294L419 272z"/>
+  <path fill="url(#knurl)" d="M350 184H384V275H350zM401 186H418V273H401z"/>
+  <rect x="452" y="162" width="8" height="134" rx="2" fill="url(#chrome)"/>
+  <circle cx="146" cy="226" r="41" fill="url(#steel)"/><circle cx="146" cy="226" r="36" fill="#171815"/>
+  <circle cx="146" cy="226" r="30" fill="none" stroke="#eee8cf" stroke-width="5" stroke-dasharray="1 4.235"/>
+  <path stroke="#d95a2b" stroke-width="3" d="M146 226l14 -23"/>
+  <circle cx="146" cy="226" r="11" fill="url(#chrome)"/>
+  <rect x="207" y="201" width="79" height="48" fill="#e8ddbe"/>
+  <text x="246" y="222" font-family="serif" font-size="19" text-anchor="middle" font-weight="bold">AC–16</text>
+  <text x="246" y="239" font-family="monospace" font-size="9" text-anchor="middle">24 FPS</text>
+  <circle cx="280" cy="272" r="7" fill="#de3324" stroke="#aaa"/>
+  <path fill="#0d0d0e" d="M153 310h120v12H153zM137 321H289V332H137z"/>
+</g></svg></a>
+        <figcaption><a href="https://recinematography.github.io/">One Take, Many Cameras</a> <span>2026</span></figcaption>
+      </figure>
+      <section id="pub">
         <header>
           <h2>Publications</h2>
           <div class="views" role="group" aria-label="Publication layout" hidden>
@@ -167,11 +191,27 @@
             <div class="links"><a href="https://arxiv.org/abs/2303.08129">Paper</a> <a href="https://github.com/BLVLab/PiMAE">Code</a> <a href="projects/pimae.html">Website</a></div>
           </div>
         </article>
-        <footer>
-          <a href="https://scholar.google.com/citations?user=DT589gQAAAAJ&amp;hl=en">Full list on Google Scholar ↗</a>
-          <a href="#home">Back to top ↑</a>
-        </footer>
-      </main>
-    </div>
+      </section>
+      <section id="info">
+        <h2>Info</h2>
+        <div class="about">
+          <img src="images/profile_web.jpg" alt="Anthony Chen" width="640" height="738">
+          <div>
+        <div class="bio">
+          <p>I’m a visiting scholar in computer science at Stanford University, working with <a href="https://graphics.stanford.edu/~maneesh/">Maneesh Agrawala</a>. I study how people can control image and video generation, from the style of a picture to the camera angle in a conversation.</p>
+          <p>I earned my B.S. and M.S. in computer science at Peking University, where <a href="https://cs.pku.edu.cn/info/1233/2060.htm">Shanghang Zhang</a> advised me. I also visited <a href="https://danielcohenor.com/">Daniel Cohen-Or</a>’s group at Tel Aviv University and collaborated remotely with <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/keutzer.html">Kurt Keutzer</a> at UC Berkeley.</p>
+          <p>At Lightricks I worked on <a href="https://justdubit.github.io/">video dubbing</a>, and at Li Auto I built <a href="https://arxiv.org/abs/2505.22421">driving world models</a>. Earlier internships took me to Xiaohongshu, where I worked on <a href="https://instantid.github.io/">InstantID</a> and <a href="https://instantstyle.github.io/">InstantStyle</a>, and to OPPO, where I led <a href="https://arxiv.org/abs/2303.08129">PiMAE</a>.</p>
+        </div>
+        <nav aria-label="Profiles"><a href="mailto:atchen@stanford.edu">atchen@stanford.edu</a>
+          <a href="https://scholar.google.com/citations?user=DT589gQAAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/anthony-chen-08873b254/">LinkedIn</a>
+          <a href="https://github.com/antonioo-c">GitHub</a>
+          <a href="https://twitter.com/antonch44379293">X</a>
+        </nav>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><a href="#home">Back to top ↑</a></footer>
   </body>
 </html>

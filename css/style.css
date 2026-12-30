@@ -1,72 +1,56 @@
-:root {
-  --paper: #faf8f2;
-  --ink: #29251f;
-  --muted: #655f56;
-  --wine: #833832;
-  --rule: #d8d1c3;
-  background: var(--paper);
-  color: var(--ink);
-  font: 100%/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body, h1, h2, h3 { font-weight: 500; line-height: 1.25; }
-h1 { font-size: 2rem; letter-spacing: -.025em; }
-h2 { font-size: 1.5rem; letter-spacing: -.015em; }
-h3 { font-size: 1.16rem; letter-spacing: -.01em; }
-.profile { display: flex; align-items: center; gap: 1.25rem; margin: 1.65rem 0 1.4rem; font-size: .91rem; }
-img { width: 100%; height: auto; display: block; }
-.profile img { width: min(33%, 7rem); }
-.profile a { display: block; width: fit-content; }
-.profile a:first-child { color: var(--ink); text-decoration-color: var(--rule); }
-.cv { margin-top: .65rem; }
-.bio { font-size: 1rem; line-height: 1.52; }
-p + p { margin-top: .92em; }
-nav, .links, footer { flex-wrap: wrap; gap: .45rem 1.12rem; font-size: .865rem; }
-nav { border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 1.35rem; }
-.views { border: 1px solid #bcb3a5; border-radius: 4px; padding: 2px; gap: 2px; }
-button { background: transparent; color: var(--muted); border: 0; border-radius: 2px; cursor: pointer; width: 2.25rem; height: 1.85rem; display: grid; place-items: center; }
-button:hover { background: #ebe5da; }
-button[aria-pressed="true"] { color: var(--paper); background: var(--wine); }
-button svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
-article {
-  display: grid;
-  grid-template-columns: 28% 1fr;
-  align-items: center;
-  gap: 4%;
-  padding: 1.55rem 0;
-  border-bottom: 1px solid var(--rule);
+body { color:#151514; background:white; width:min(91%,76rem); margin:0 auto; font:1.16rem/1.48 "Times New Roman",Times,serif; }
+h1,h2,h3,p,figure { font:inherit; margin:0; }
+a { color:inherit; text-decoration-color:#aaa; text-underline-offset:.22em; }
+a:hover { color:#bf2419; text-decoration-color:currentColor; }
+:focus-visible { outline:2px solid #c22e1c; outline-offset:4px; }
+body>header,nav,.links,.venue,figcaption span,footer { font: .8rem/1.6 "Courier New",monospace; letter-spacing:.085em; text-transform:uppercase; }
+header,nav,.links,figcaption,.views { display:flex; align-items:center; gap:1.3rem; }
+header,figcaption { justify-content:space-between; }
+body>header { position:sticky; top:0; z-index:2; padding:1.7rem 0; background:white; }
+header a,figcaption a,h3 a { text-decoration:none; }
+.intro { max-width:35rem; margin:clamp(3rem,8vh,6rem) auto clamp(4rem,10vh,7rem); text-align:center; font-size:1.28rem; line-height:1.36; text-wrap:balance; }
+.intro svg { display:block; margin:0 auto 1.2rem; }
+.intro .links { justify-content:center; margin-top:1.25rem; }
+.links,nav { flex-wrap:wrap; }
+.screen { display:grid; place-items:center; background:#ed291d; border-radius:9px; height:clamp(19rem,34vw,29rem); overflow:hidden; }
+.camera { width:min(42%,26rem); filter:drop-shadow(0 17px 12px #450f0a4a); }
+@media (prefers-reduced-motion:no-preference) {
+  .spin { transform-box:fill-box; transform-origin:center; animation:roll 4s linear infinite paused; }
+  .screen:is(:hover,:focus-visible) .spin { animation-play-state:running; }
+  .camera { transition:transform .45s; }
+  .screen:is(:hover,:focus-visible) .camera { transform:rotate(7deg) scale(1.05); }
 }
-.text .figure { display: none; }
-.text article { display: block; padding-block: 1.2rem; }
-.figure a { display: block; }
-.venue { font-size: .835rem; color: var(--wine); margin-bottom: .36rem; }
-h3 a, .authors a { color: inherit; text-decoration: none; }
-h3 a:hover, .authors a:hover { text-decoration: underline; }
-.authors { margin: .53rem 0 .67rem; font-size: .87rem; color: var(--muted); line-height: 1.48; }
-strong { color: var(--ink); font-weight: 600; }
-footer { padding-top: 1.5rem; }
-@media (min-width: 63rem) and (min-height: 55rem) {
-  aside { position: sticky; top: 2rem; }
-}
-@media (max-width: 62rem) {
-  .page { width: min(89%, 44rem); display: block; }
-  main { margin-top: 2.5rem; }
-  .profile { float: right; display: block; margin: 0 0 1rem 1.5rem; }
-  .profile img { width: 8.5rem; margin-bottom: .75rem; }
-  aside header { margin-bottom: 1.5rem; }
-  nav { clear: both; }
-}
-@media (max-width: 38rem) {
-  .profile { float: none; display: flex; margin: 1.3rem 0; gap: 1rem; }
-  .profile img { width: 30%; margin: 0; }
-  article { display: block; }
-  .figure { max-width: 22rem; margin-bottom: 1rem; }
-  header { min-height: auto; }
-}
-@media print {
-  .page { width: 100%; display: block; margin: 0; }
-  aside { position: static; }
-  .views, footer, .skip { display: none; }
-  article { break-inside: avoid; }
+@keyframes roll { to { transform:rotate(360deg); } }
+figcaption { margin-top:.65rem; }
+section { scroll-margin-top:5.5rem; margin:5rem 0; }
+h2 { font-size:2rem; letter-spacing:-.025em; }
+.views { gap:.3rem; }
+button { display:grid; place-items:center; width:36px; height:34px; background:none; border:0; color:#777; cursor:pointer; }
+button[aria-pressed=true],button:hover { color:#111; border-bottom:1px solid; }
+button svg { width:20px; stroke:currentColor; fill:none; stroke-width:1.3; }
+article { display:grid; grid-template-columns:25% 1fr; align-items:center; gap:4%; padding:1.7rem 0; border-top:1px solid #ddd; }
+#pub header { margin-bottom:1.5rem; }
+img { display:block; width:100%; height:auto; border-radius:6px; }
+.venue,figcaption span,.authors { color:#646464; }
+h3 { font-size:1.35rem; line-height:1.22; margin:.3rem 0; }
+.authors { font-size:1rem; }
+.authors a { text-decoration:none; }
+article .links { margin-top:.65rem; }
+.text article { display:block; padding:1.15rem 0; }
+.text .figure { display:none; }
+.about { display:grid; grid-template-columns:30% 1fr; gap:5%; margin-top:1.4rem; }
+.bio { max-width:37em; }
+p+p,.about nav { margin-top:1em; }
+footer { text-align:center; padding-bottom:3rem; }
+@media (max-width:42rem) {
+  body>header,nav,.links { gap:.8rem; font-size:.7rem; }
+  .screen { height:65vw; }
+  .camera { width:64%; }
+  article,.about { display:block; }
+  .figure { max-width:21rem; margin-bottom:1rem; }
+  .about img { width:40%; margin-bottom:1rem; }
+  .intro { font-size:1.16rem; }
+  section { margin:3rem 0; }
 }
