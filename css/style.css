@@ -1,396 +1,92 @@
-/* Hallmark · checked: 2026-11-04 · genre: editorial (inferred) · shape: Index-First (inferred) · hero: none, the profile column leads the page
- * nav: a cardinal band, the wordmark left and four text links right, after stanford.edu · footer: one quiet line, the name under a hairline on the white page
- * posture: committed (one cardinal band at the top, cardinal for small signals below it) · surface: absolute (white page, as stanford.edu)
- * floor: 0 FAIL (hand-checked against sloplint's rules; sloplint not run, Node is not installed) · fixed: 13 (7a, 11, 19, 20, 24b, 26a, 27, 34, 48, 50, 63, 67, 78) · structural: 4 printed (8, 9, 58, 77)
- * built: the project · redesign: polish · v2.0.0 */
-/* Hallmark · dismissed 28a · the LCP is the portrait, loaded with fetchpriority high; the GIF thumbnails stay lazy so phones, where they sit below the fold, do not fetch them up front */
-/* Hallmark · waive 23 · the cardinal navbar band · the owner asked for a stanford.edu-style header, a cardinal band across the top */
-/* Hallmark · waive 7b · the white page surface · the owner asked to follow stanford.edu, whose page is pure white under #111 text */
-/* Hallmark · answered F12 · experience rows align to the top so each logo sits beside its organisation name, not the middle of a two-line entry */
-/* Hallmark · reworded "2026 – Present" to "Since 2026", "2025 – 2026" to "2025 to 2026" (and the other ranges) · 19 names en dashes */
-/* Hallmark · reworded "Full list →" to "Full list" · 63 names the glued arrow */
-
-/* ==========================================================
- * Anthony Chen, personal homepage
- * After stanford.edu: a cardinal header band, a white page with #111
- * text, Stanford's grey scale for secondary text and rules, Source Sans 3 for
- * text and Source Serif 4 (Stanford's free serif) light and large for headings.
- * ========================================================== */
-
 :root {
-  /* Stanford identity colours */
-  --cardinal      : #8C1515;   /* Cardinal Red (9.4:1 on white) */
-  --cardinal-dark : #7A0000;
-  --white         : #FFFFFF;
-  --black         : #111111;   /* stanford.edu body text */
-  --black-90      : #43423E;
-  --black-80      : #585754;   /* 7.2:1 on white */
-  --black-60      : #767674;
-  --black-40      : #ABABA9;
-  --black-20      : #D5D5D4;
-  --black-10      : #EAEAEA;
-
-  /* Roles */
-  --paper        : var(--white);
-  --ink          : var(--black);
-  --muted        : var(--black-80);
-  --rule         : var(--black-20);
-  --rule-soft    : var(--black-10);
-  --accent       : var(--cardinal);
-  --accent-deep  : var(--cardinal-dark);
-  --band         : var(--cardinal);
-  --on-band      : var(--white);
-  --on-band-soft : rgb(255 255 255 / 0.82);
-  --focus        : var(--cardinal);
-  --focus-on-band: var(--white);
-
-  /* Stanford's typefaces: Source Sans 3 (text) + Source Serif 4 (headlines, in place of its licensed "edict") */
-  --display-font : 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
-  --text-font    : 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', sans-serif;
+  --paper: #faf8f2;
+  --ink: #29251f;
+  --muted: #655f56;
+  --wine: #833832;
+  --rule: #d8d1c3;
+  --book: Georgia, "Times New Roman", serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 100%/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
-
-html {
-  scroll-padding-top : 80px;
-  overflow-x         : clip;
-  scrollbar-color    : var(--black-40) var(--paper);
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p { margin: 0; }
+::selection { background: #eddbcc; }
+a { color: var(--wine); text-underline-offset: .2em; text-decoration-color: #c8aba1; }
+a:hover { text-decoration-color: currentColor; color: #591714; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+.skip { position: absolute; top: -10rem; left: 4%; }
+.skip:focus { top: .5rem; }
+.page {
+  width: min(90%, 74rem);
+  margin: clamp(2rem, 6vh, 5rem) auto;
+  display: grid;
+  align-items: start;
+  grid-template-columns: 30.5% minmax(0,1fr);
+  gap: 7%;
 }
-
-body {
-  font-family : var(--text-font);
-  font-size   : 17px;
-  line-height : 1.6;
-  color       : var(--ink);
-  background  : var(--paper);
-  margin-top  : 0;
-  padding-top : 68px;
-  overflow-x  : clip;
-  caret-color : var(--accent);
+header, footer, nav, .links, .views { display: flex; align-items: center; }
+header, footer { justify-content: space-between; }
+header { border-bottom: 1px solid #928775; padding-bottom: 1rem; min-height: 4.6rem; }
+h1, h2, h3 { font: 400 1.35rem/1.21 var(--book); letter-spacing: -.022em; }
+h1 { font-size: clamp(2rem, 3.55vw, 2.88rem); letter-spacing: -.055em; }
+h2 { font-size: 2rem; font-style: italic; letter-spacing: -.035em; }
+.profile { display: flex; align-items: center; gap: 1.25rem; margin: 1.65rem 0 1.4rem; font-size: .91rem; }
+img { width: 100%; height: auto; display: block; }
+.profile img { width: min(33%, 7rem); }
+.profile a { display: block; width: fit-content; }
+.profile a:first-child { color: var(--ink); text-decoration-color: var(--rule); }
+.cv { margin-top: .65rem; }
+.bio { font: 1.045rem/1.53 var(--book); }
+p + p { margin-top: .92em; }
+nav, .links, footer { flex-wrap: wrap; gap: .45rem 1.12rem; font-size: .865rem; }
+nav { border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 1.35rem; }
+.views { border: 1px solid #bcb3a5; border-radius: 4px; padding: 2px; gap: 2px; }
+button { background: transparent; color: var(--muted); border: 0; border-radius: 2px; cursor: pointer; width: 2.25rem; height: 1.85rem; display: grid; place-items: center; }
+button:hover { background: #ebe5da; }
+button[aria-pressed="true"] { color: var(--paper); background: var(--wine); }
+button svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+article {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: 1.55rem 0;
+  border-bottom: 1px solid var(--rule);
 }
-
-::selection { background: var(--accent); color: var(--white); }
-
-a { color: var(--accent); text-decoration: none; }
-a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
-
-/* Keyboard focus: an instant ring, never faded in */
-a:focus-visible,
-button:focus-visible {
-  outline        : 2px solid var(--focus);
-  outline-offset : 2px;
-  border-radius  : 2px;
+.text .figure { display: none; }
+.text article { display: block; padding-block: 1.2rem; }
+.figure a { display: block; }
+.venue { font-size: .72rem; font-weight: 500; letter-spacing: .105em; text-transform: uppercase; color: var(--wine); margin-bottom: .36rem; }
+h3 a, .authors a { color: inherit; text-decoration: none; }
+h3 a:hover, .authors a:hover { text-decoration: underline; }
+.authors { margin: .53rem 0 .67rem; font-size: .87rem; color: var(--muted); line-height: 1.48; }
+strong { color: var(--ink); font-weight: 600; }
+footer { padding-top: 1.5rem; }
+@media (min-width: 63rem) and (min-height: 55rem) {
+  aside { position: sticky; top: 2rem; }
 }
-
-.navbar a:focus-visible,
-.navbar button:focus-visible { outline-color: var(--focus-on-band); }
-
-strong { font-weight: 600; }
-
-.container.page { max-width: 1180px; padding-left: 24px; padding-right: 24px; }
-.page > .row { margin-left: 0; margin-right: 0; }
-.col-wrapper { padding-left: 0; padding-right: 0; }
-
-/* ---------- Section titles: light serif, like stanford.edu headlines ---------- */
-.section-title {
-  font-family    : var(--display-font);
-  font-size      : 40px;
-  font-weight    : 400;
-  letter-spacing : -0.015em;
-  line-height    : 1.2;
-  color          : var(--ink);
-  margin         : 0 0 16px;
-  padding-bottom : 12px;
-  border-bottom  : 1px solid var(--rule);
-  display        : flex;
-  align-items    : baseline;
-  justify-content: space-between;
-  overflow-wrap  : break-word;
-  min-width      : 0;
+@media (max-width: 62rem) {
+  .page { width: min(89%, 44rem); display: block; }
+  main { margin-top: 2.5rem; }
+  .profile { float: right; display: block; margin: 0 0 1rem 1.5rem; }
+  .profile img { width: 8.5rem; margin-bottom: .75rem; }
+  aside header { margin-bottom: 1.5rem; }
+  nav { clear: both; }
 }
-
-.section-title .title-aside {
-  font-family    : var(--text-font);
-  font-size      : 16px;
-  font-weight    : 600;
-  letter-spacing : 0;
+@media (max-width: 38rem) {
+  .profile { float: none; display: flex; margin: 1.3rem 0; gap: 1rem; }
+  .profile img { width: 30%; margin: 0; }
+  article { display: block; }
+  .figure { max-width: 22rem; margin-bottom: 1rem; }
+  header { min-height: auto; }
+  h2 { font-size: 1.8rem; }
+  .bio { font-size: 1rem; }
 }
-
-/* ---------- Navigation: the cardinal band ---------- */
-.navbar {
-  background    : var(--band);
-  padding       : 12px 0;
-  border-top    : 6px solid var(--cardinal-dark);   /* stanford.edu's darker strip above the bar */
-}
-
-.navbar .container { max-width: 1180px; padding-left: 24px; padding-right: 24px; }
-
-.navbar-dark .navbar-brand {
-  font-family    : var(--display-font);
-  font-weight    : 400;
-  font-size      : 24px;
-  letter-spacing : -0.005em;
-  color          : var(--on-band);
-  padding        : 0;
-}
-
-.navbar-dark .navbar-nav .nav-link {
-  font-family    : var(--text-font);
-  font-size      : 16px;
-  font-weight    : 400;
-  color          : var(--on-band);
-  padding        : 2px 12px;
-  white-space    : nowrap;
-}
-
-.navbar-dark .navbar-nav .nav-link:hover {
-  color                 : var(--on-band);
-  text-decoration       : underline;
-  text-underline-offset : 4px;
-}
-
-.navbar-toggler { border-color: var(--on-band-soft); padding: 2px 8px; }
-
-/* ---------- Left column: self-introduction ---------- */
-.sidebar { padding: 32px 0 24px; }
-
-@media (min-width: 992px) {
-  .sidebar {
-    padding-right : 40px;
-    border-right  : 1px solid var(--rule);
-  }
-}
-
-.profile { text-align: center; margin-bottom: 28px; }
-
-.portrait { display: inline-block; }
-
-.portrait img {
-  display       : block;
-  width         : 220px;
-  max-width     : 100%;
-  height        : auto;
-  border-radius : 10px;
-}
-
-.profile .name {
-  font-family    : var(--display-font);
-  font-weight    : 400;
-  font-size      : 40px;
-  line-height    : 1.15;
-  letter-spacing : -0.015em;
-  color          : var(--ink);
-  margin         : 20px 0 4px;
-  overflow-wrap  : break-word;
-  min-width      : 0;
-}
-
-.profile .contact {
-  list-style : none;
-  padding    : 0;
-  margin     : 12px 0 0;
-  font-size  : 16px;
-  color      : var(--muted);
-}
-
-.profile .contact i { font-size: 13px; margin-right: 4px; color: var(--muted); }
-
-/* Social links: large outlined circles in cardinal */
-.social-icon {
-  list-style : none;
-  padding    : 0;
-  margin     : 20px 0 0;
-  display    : flex;
-  justify-content: center;
-  gap        : 12px;
-}
-
-.social-icon li a {
-  display        : flex;
-  align-items    : center;
-  justify-content: center;
-  width          : 46px;
-  height         : 46px;
-  font-size      : 20px;
-  color          : var(--accent);
-  background     : var(--paper);
-  border         : 2px solid var(--accent);
-  border-radius  : 50%;
-  transition     : background-color 0.15s ease, color 0.15s ease;
-}
-
-/* One signal: the circle fills with cardinal */
-.social-icon li a:hover {
-  background      : var(--accent);
-  color           : var(--white);
-  text-decoration : none;
-}
-
-.side-section { margin-top: 32px; }
-.side-section p { margin-bottom: 0; }
-.side-section p + p { margin-top: 12px; }
-
-/* Experience entries */
-.exp-list { list-style: none; padding: 0; margin: 0; }
-
-.exp-item {
-  display     : flex;
-  gap         : 16px;
-  align-items : flex-start;
-  padding     : 12px 0;
-  border-bottom: 1px solid var(--rule-soft);
-}
-
-.exp-item:last-child { border-bottom: none; }
-
-.exp-logo {
-  flex          : 0 0 46px;
-  width         : 46px;
-  height        : 46px;
-  object-fit    : contain;
-  padding       : 4px;
-  background    : var(--paper);
-  border        : 1px solid var(--rule);
-  border-radius : 50%;
-}
-
-.exp-body { flex: 1; min-width: 0; line-height: 1.4; }
-
-.exp-head {
-  display         : flex;
-  justify-content : space-between;
-  align-items     : baseline;
-  gap             : 8px;
-}
-
-.exp-org  { font-weight: 600; font-size: 17px; color: var(--ink); }
-.exp-date {
-  flex-shrink    : 0;
-  font-size      : 14px;
-  color          : var(--muted);
-}
-.exp-role { color: var(--muted); font-size: 15.5px; }
-.exp-desc { font-size: 15.5px; color: var(--ink); margin-top: 2px; }
-
-/* ---------- Right column: publications ---------- */
-.pub-wrapper { padding: 32px 0 24px; }
-
-@media (min-width: 992px) {
-  .pub-wrapper { padding-left: 40px; }
-}
-
-.pub-wrapper .section-item {
-  margin       : 0;
-  padding      : 20px 0;
-  border-bottom: 1px solid var(--rule-soft);
-}
-
-.pub-wrapper .section-item:last-child { border-bottom: none; }
-
-.pub-wrapper .title {
-  font-size     : inherit;
-  font-weight   : inherit;
-  line-height   : 1.3;
-  margin        : 0;
-  overflow-wrap : break-word;
-  min-width     : 0;
-}
-
-.pub-wrapper .title a {
-  font-family : var(--text-font);
-  color       : var(--ink);
-  font-weight : 600;
-  font-size   : 19px;
-  line-height : 1.3;
-}
-
-.pub-wrapper .title a:hover { color: var(--accent); }
-
-.pub-wrapper .authors { color: var(--ink); font-size: 15.5px; margin-top: 4px; }
-.pub-wrapper .authors a { color: inherit; text-decoration: underline; text-decoration-color: var(--black-40); text-underline-offset: 2px; }
-.pub-wrapper .authors a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-.pub-wrapper .authors me { font-weight: 700; }
-.pub-wrapper .authors me a { color: var(--ink); text-decoration-color: var(--accent); }
-
-.pub-wrapper .venue {
-  font-family    : var(--text-font);
-  font-weight    : 600;
-  font-size      : 15px;
-  color          : var(--accent);
-  margin-top     : 4px;
-}
-
-.pub-wrapper .links-container {
-  display     : flex;
-  align-items : center;
-  flex-wrap   : wrap;
-  gap         : 8px 20px;
-  margin-top  : 8px;
-  font-size   : 15px;
-  font-weight : 600;
-}
-
-.pub-wrapper .links-container iframe { display: block; }
-
-/* Thumbnails: rounded like stanford.edu's photos */
-.pub-wrapper .figure { display: block; padding-right: 24px; margin: 0; }   /* Bootstrap's .figure is inline-block */
-.pub-wrapper .figure a { display: block; }
-
-.pub-wrapper .figure img {
-  display       : block;
-  width         : 100%;
-  aspect-ratio  : 3 / 2;
-  object-fit    : contain;
-  background    : var(--paper);
-  border        : 1px solid var(--rule);
-  border-radius : 10px;
-  transition    : border-color 0.15s ease;
-}
-
-/* One signal: the frame turns cardinal */
-.pub-wrapper .figure a:hover img { border-color: var(--accent); }
-
-/* Phones: the thumbnail sits full width above its paper */
-@media (max-width: 767.98px) {
-  .pub-wrapper .figure { padding-right: 0; margin-bottom: 12px; }
-  .pub-wrapper .section-item { padding: 20px 0; }
-}
-
-/* ---------- Small screens: stacked columns ---------- */
-@media (max-width: 991.98px) {
-  .sidebar {
-    border-bottom : 1px solid var(--rule);
-    padding-bottom: 32px;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .container.page, .navbar .container { padding-left: 16px; padding-right: 16px; }
-  body { font-size: 16.5px; }
-  .sidebar { padding-top: 24px; }
-  .portrait img { width: 160px; }
-  .profile .name { font-size: 32px; margin-top: 16px; }
-  .profile { margin-bottom: 24px; }
-  .social-icon { gap: 8px; }
-  .side-section { margin-top: 24px; }
-  .section-title { font-size: 32px; }
-  .pub-wrapper { padding-top: 24px; }
-  .navbar-dark .navbar-brand { font-size: 21px; }
-  .navbar-dark .navbar-collapse .navbar-nav .nav-link { padding: 12px 4px; }   /* 48px tap targets in the open menu */
-}
-
-/* ---------- Footer: the same white page, one quiet line ---------- */
-.footer {
-  max-width  : 1180px;
-  margin     : 24px auto 0;
-  padding    : 28px 24px 32px;
-  border-top : 1px solid var(--rule);
-  background : var(--paper);
-  color      : var(--muted);
-  font-size  : 15px;
-  text-align : center;
-}
-
-/* ---------- Reduced motion: no transitions at all ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .social-icon li a,
-  .pub-wrapper .figure img { transition: none; }
+@media print {
+  .page { width: 100%; display: block; margin: 0; }
+  aside { position: static; }
+  .views, footer, .skip { display: none; }
+  article { break-inside: avoid; }
 }
