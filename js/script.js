@@ -9,3 +9,23 @@ for (const link of document.querySelectorAll('[data-repo]')) {
     })
     .catch(() => {}); // Offline or rate-limited: keep the written count.
 }
+
+// Play each preview only while it is on screen. With reduced motion, the still poster stays.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const previews = document.querySelectorAll('.figure video');
+const visible = new Set();
+const update = video => {
+  if (visible.has(video) && !reducedMotion.matches) {
+    video.play().catch(() => {}); // Autoplay refused: the poster stays.
+  } else {
+    video.pause();
+  }
+};
+const observer = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) visible.add(target); else visible.delete(target);
+    update(target);
+  }
+}, { rootMargin: '100px' });
+previews.forEach(video => { video.muted = true; observer.observe(video); });
+reducedMotion.addEventListener('change', () => previews.forEach(update));
